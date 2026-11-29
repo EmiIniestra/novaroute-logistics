@@ -1,0 +1,26 @@
+{
+  "rows": 1678,
+  "columns": 17,
+  "missing_by_column": {
+    "weather": 51,
+    "package_weight_kg": 33
+  },
+  "duplicated_rows": 6,
+  "duplicated_delivery_ids": 6,
+  "out_of_range": {
+    "day_of_week": 0,
+    "stop_order": 0,
+    "distance_km": 0,
+    "base_time_min": 0,
+    "hops": 0,
+    "departure_hour": 0,
+    "package_count": 0,
+    "package_weight_kg": 0,
+    "time_min": 0
+  },
+  "invalid_categories": {
+    "traffic_level": 0,
+    "weather": 0
+  },
+  "non_synthetic_rows": 0
+}
