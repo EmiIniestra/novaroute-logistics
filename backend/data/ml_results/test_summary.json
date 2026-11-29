@@ -1,0 +1,35 @@
+{
+  "executed_at": "2026-11-29",
+  "python": "3.13.7",
+  "total": 71,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "time_seconds": 69.4,
+  "per_file": {
+    "backend/tests/machine_learning/test_clustering.py": {
+      "passed": 9
+    },
+    "backend/tests/machine_learning/test_data_generator.py": {
+      "passed": 14
+    },
+    "backend/tests/machine_learning/test_inference.py": {
+      "passed": 20
+    },
+    "backend/tests/machine_learning/test_preprocessing.py": {
+      "passed": 8
+    },
+    "backend/tests/machine_learning/test_pyspark_demo.py": {
+      "passed": 4
+    },
+    "backend/tests/machine_learning/test_train_models.py": {
+      "passed": 10
+    },
+    "backend/tests/search/test_bfs.py": {
+      "passed": 3
+    },
+    "backend/tests/search/test_dfs.py": {
+      "passed": 3
+    }
+  }
+}
