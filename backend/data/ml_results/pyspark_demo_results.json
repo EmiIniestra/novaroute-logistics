@@ -1,0 +1,147 @@
+{
+  "spark_version": "3.5.5",
+  "master": "local[2]",
+  "raw_rows": 1678,
+  "raw_missing": {
+    "weather": 51,
+    "package_weight_kg": 33
+  },
+  "rows_after_cleaning": 1672,
+  "duplicates_removed": 6,
+  "elapsed_seconds": 18.67,
+  "tables": {
+    "by_traffic": [
+      {
+        "traffic_level": "low",
+        "deliveries": 581,
+        "avg_time_min": 23.88,
+        "avg_delay_min": 5.77,
+        "avg_speed_kmh": 28.08
+      },
+      {
+        "traffic_level": "medium",
+        "deliveries": 615,
+        "avg_time_min": 28.49,
+        "avg_delay_min": 10.57,
+        "avg_speed_kmh": 23.35
+      },
+      {
+        "traffic_level": "high",
+        "deliveries": 476,
+        "avg_time_min": 34.28,
+        "avg_delay_min": 16.54,
+        "avg_speed_kmh": 18.88
+      }
+    ],
+    "by_weather": [
+      {
+        "weather": "clear",
+        "deliveries": 1255,
+        "avg_time_min": 27.6,
+        "avg_delay_min": 9.8
+      },
+      {
+        "weather": "rain",
+        "deliveries": 367,
+        "avg_time_min": 31.65,
+        "avg_delay_min": 13.27
+      },
+      {
+        "weather": "unknown",
+        "deliveries": 50,
+        "avg_time_min": 29.42,
+        "avg_delay_min": 11.04
+      }
+    ],
+    "by_client": [
+      {
+        "destination_node": "C1",
+        "deliveries": 214,
+        "avg_distance_km": 10.8,
+        "avg_time_min": 28.29,
+        "packages": 391
+      },
+      {
+        "destination_node": "C2",
+        "deliveries": 208,
+        "avg_distance_km": 10.73,
+        "avg_time_min": 27.46,
+        "packages": 375
+      },
+      {
+        "destination_node": "C3",
+        "deliveries": 211,
+        "avg_distance_km": 11.46,
+        "avg_time_min": 30.06,
+        "packages": 380
+      },
+      {
+        "destination_node": "C4",
+        "deliveries": 218,
+        "avg_distance_km": 10.77,
+        "avg_time_min": 30.24,
+        "packages": 379
+      },
+      {
+        "destination_node": "C5",
+        "deliveries": 206,
+        "avg_distance_km": 12.57,
+        "avg_time_min": 30.24,
+        "packages": 384
+      },
+      {
+        "destination_node": "C6",
+        "deliveries": 203,
+        "avg_distance_km": 10.23,
+        "avg_time_min": 25.93,
+        "packages": 372
+      },
+      {
+        "destination_node": "C7",
+        "deliveries": 200,
+        "avg_distance_km": 9.16,
+        "avg_time_min": 25.75,
+        "packages": 370
+      },
+      {
+        "destination_node": "C8",
+        "deliveries": 212,
+        "avg_distance_km": 11.75,
+        "avg_time_min": 30.06,
+        "packages": 388
+      }
+    ],
+    "top5_longest_journeys": [
+      {
+        "journey_id": "J0121",
+        "stops": 8,
+        "delivery_distance_km": 103.5,
+        "delivery_time_min": 298.19
+      },
+      {
+        "journey_id": "J0209",
+        "stops": 8,
+        "delivery_distance_km": 101.3,
+        "delivery_time_min": 297.01
+      },
+      {
+        "journey_id": "J0216",
+        "stops": 8,
+        "delivery_distance_km": 92.2,
+        "delivery_time_min": 269.87
+      },
+      {
+        "journey_id": "J0164",
+        "stops": 8,
+        "delivery_distance_km": 89.8,
+        "delivery_time_min": 268.94
+      },
+      {
+        "journey_id": "J0140",
+        "stops": 8,
+        "delivery_distance_km": 89.4,
+        "delivery_time_min": 268.6
+      }
+    ]
+  }
+}

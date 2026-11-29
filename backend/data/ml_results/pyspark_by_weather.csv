@@ -1,0 +1,4 @@
+weather,deliveries,avg_time_min,avg_delay_min
+clear,1255,27.6,9.8
+rain,367,31.65,13.27
+unknown,50,29.42,11.04

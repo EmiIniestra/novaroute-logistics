@@ -1,0 +1,4 @@
+traffic_level,deliveries,avg_time_min,avg_delay_min,avg_speed_kmh
+low,581,23.88,5.77,28.08
+medium,615,28.49,10.57,23.35
+high,476,34.28,16.54,18.88
