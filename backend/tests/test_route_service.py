@@ -1,0 +1,41 @@
+import pytest
+
+from backend.controllers.route_controller import RouteController
+
+CONTRACT_KEYS = {
+    "algorithm", "start_node", "goal_node", "cost_metric", "path",
+    "distance_km", "time_min", "explored_nodes", "execution_ms",
+    "success", "message",
+}
+
+
+def test_valid_route_returns_contract_keys():
+    result = RouteController().search_route("BFS", "CD", "C3")
+    assert CONTRACT_KEYS.issubset(result.keys())
+    assert result["success"] is True
+    assert result["path"][0] == "CD"
+
+
+def test_same_start_and_goal():
+    result = RouteController().search_route("BFS", "CD", "CD")
+    assert result["path"] == ["CD"]
+
+
+def test_other_cost_metric():
+    result = RouteController().search_route("UCS", "CD", "C3", "time_min")
+    assert result["cost_metric"] == "time_min"
+
+
+def test_invalid_goal_raises_value_error():
+    with pytest.raises(ValueError):
+        RouteController().search_route("BFS", "CD", "C100")
+
+
+def test_invalid_start_raises_value_error():
+    with pytest.raises(ValueError):
+        RouteController().search_route("BFS", "C100", "C3")
+
+
+def test_unknown_algorithm_raises_value_error():
+    with pytest.raises(ValueError):
+        RouteController().search_route("XYZ", "CD", "C3")
