@@ -1,6 +1,8 @@
 from dataclasses import asdict
 from pathlib import Path
 
+from backend.database.mongo_connection import get_database
+from backend.database.repositories.result_repository import ResultRepository
 from backend.features.search.bfs import bfs
 from backend.features.search.dfs import dfs
 from backend.utils.graph_loader import load_graph
@@ -20,8 +22,9 @@ IMPLEMENTED = {
 class RouteService:
     """Coordina las busquedas de ruta. No contiene algoritmos."""
 
-    def __init__(self, graph_path=GRAPH_PATH):
+    def __init__(self, graph_path=GRAPH_PATH, result_repo=None):
         self.graph = load_graph(graph_path)
+        self.result_repo = result_repo or ResultRepository(get_database())
 
     def get_nodes(self):
         return self.graph["nodes"]
@@ -36,10 +39,11 @@ class RouteService:
             raise ValueError(f"Unknown algorithm: {algorithm}")
 
         if algorithm in IMPLEMENTED:
-            result = IMPLEMENTED[algorithm](self.graph, start, goal, cost_metric)
-            return asdict(result)
+            result = asdict(IMPLEMENTED[algorithm](self.graph, start, goal, cost_metric))
+            self.result_repo.save(dict(result))
+            return result
 
-        # PLACEHOLDER: UCS y A* aun no estan integrados
+        # PLACEHOLDER: UCS y A* aun no estan integrados (no se guardan)
         return {
             "algorithm": algorithm,
             "start_node": start,
@@ -53,3 +57,10 @@ class RouteService:
             "success": True,
             "message": "PLACEHOLDER - resultado simulado",
         }
+
+    def get_history(self, limit=20):
+        return self.result_repo.find_recent(limit)
+
+    @property
+    def persistence_available(self):
+        return self.result_repo.available

@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import streamlit as st
 
 from backend.controllers.route_controller import RouteController
-from frontend.pages import dashboard, route_comparison, route_search
+from frontend.pages import dashboard, history, route_comparison, route_search
 
 st.set_page_config(page_title="NovaRoute Logistics", layout="wide")
 
@@ -23,6 +23,7 @@ PAGES = {
     "Dashboard": dashboard,
     "Búsqueda de ruta": route_search,
     "Comparación": route_comparison,
+    "Historial": history,
 }
 
 st.sidebar.title("NovaRoute Logistics")

@@ -10,6 +10,9 @@ class RouteController:
     def list_nodes(self):
         return self.service.get_nodes()
 
+    def get_graph(self):
+        return self.service.graph
+
     def list_algorithms(self):
         return ALGORITHMS
 
@@ -19,5 +22,8 @@ class RouteController:
     def search_route(self, algorithm, start, goal, cost_metric="distance_km"):
         return self.service.search_route(algorithm, start, goal, cost_metric)
 
-    def get_graph(self):
-        return self.service.graph
+    def get_history(self, limit=20):
+        return self.service.get_history(limit)
+
+    def persistence_available(self):
+        return self.service.persistence_available
