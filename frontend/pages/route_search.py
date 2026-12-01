@@ -1,14 +1,14 @@
 import streamlit as st
 
-from frontend.components.graph_view import show_graph_placeholder
+from frontend.components.graph_view import show_graph
 from frontend.components.metric_cards import show_metric_cards
 from frontend.components.result_table import show_result_table
 
 
 def render(controller):
     st.title("Búsqueda de ruta")
-    nodes = controller.list_nodes()
-    ids = [n["id"] for n in nodes]
+    graph = controller.get_graph()
+    ids = [n["id"] for n in graph["nodes"]]
 
     col1, col2 = st.columns(2)
     start = col1.selectbox("Origen", ids, index=0)
@@ -24,6 +24,8 @@ def render(controller):
             return
         if result["message"].startswith("PLACEHOLDER"):
             st.warning("Resultado simulado (PLACEHOLDER), no es una ruta real.")
+        elif not result["success"]:
+            st.error(result["message"])
         show_metric_cards(result)
-        show_graph_placeholder(nodes, result["path"])
+        show_graph(graph, result["path"])
         show_result_table([result])

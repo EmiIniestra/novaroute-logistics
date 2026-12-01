@@ -18,3 +18,6 @@ class RouteController:
 
     def search_route(self, algorithm, start, goal, cost_metric="distance_km"):
         return self.service.search_route(algorithm, start, goal, cost_metric)
+
+    def get_graph(self):
+        return self.service.graph

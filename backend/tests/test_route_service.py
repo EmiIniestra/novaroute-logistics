@@ -39,3 +39,15 @@ def test_invalid_start_raises_value_error():
 def test_unknown_algorithm_raises_value_error():
     with pytest.raises(ValueError):
         RouteController().search_route("XYZ", "CD", "C3")
+
+def test_bfs_is_real_result():
+    result = RouteController().search_route("BFS", "CD", "C3")
+    assert result["message"] == "Route found"
+    assert result["path"][0] == "CD" and result["path"][-1] == "C3"
+    assert result["distance_km"] > 0
+
+
+def test_dfs_is_real_result():
+    result = RouteController().search_route("DFS", "CD", "C3")
+    assert result["success"] is True
+    assert result["path"][-1] == "C3"

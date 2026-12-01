@@ -1,11 +1,20 @@
+from dataclasses import asdict
 from pathlib import Path
 
+from backend.features.search.bfs import bfs
+from backend.features.search.dfs import dfs
 from backend.utils.graph_loader import load_graph
 
 GRAPH_PATH = Path(__file__).resolve().parents[1] / "data" / "city_graph.json"
 
 ALGORITHMS = ["BFS", "DFS", "UCS", "A*"]
 COST_METRICS = ["hops", "distance_km", "time_min"]
+
+# Algoritmos ya entregados por Emilio. Cuando existan UCS/A*, se agregan aqui.
+IMPLEMENTED = {
+    "BFS": lambda graph, s, g, metric: bfs(graph, s, g),
+    "DFS": lambda graph, s, g, metric: dfs(graph, s, g),
+}
 
 
 class RouteService:
@@ -26,7 +35,11 @@ class RouteService:
         if algorithm not in ALGORITHMS:
             raise ValueError(f"Unknown algorithm: {algorithm}")
 
-        # PLACEHOLDER: despues se reemplaza por la feature real (BFS, DFS...)
+        if algorithm in IMPLEMENTED:
+            result = IMPLEMENTED[algorithm](self.graph, start, goal, cost_metric)
+            return asdict(result)
+
+        # PLACEHOLDER: UCS y A* aun no estan integrados
         return {
             "algorithm": algorithm,
             "start_node": start,
