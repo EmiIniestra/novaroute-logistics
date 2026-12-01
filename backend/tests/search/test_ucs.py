@@ -49,3 +49,21 @@ def test_ucs_unreachable_goal():
     assert result.distance_km == 0.0
     assert result.time_min == 0.0
     assert result.message == "No route found"
+
+
+
+def test_ucs_minimizes_time():
+    graph = load_graph("backend/data/city_graph.json")
+
+    result = ucs(
+        graph,
+        "CD",
+        "C3",
+        cost_metric="time_min"
+    )
+
+    assert result.success is True
+    assert result.cost_metric == "time_min"
+    assert result.path == ["CD", "I1", "I2", "I5", "C3"]
+    assert result.time_min == 26.0
+    assert round(result.distance_km, 1) == 15.4
