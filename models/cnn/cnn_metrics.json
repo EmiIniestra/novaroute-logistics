@@ -1,0 +1,33 @@
+{
+  "dataset": "SINTETICO (generado con semilla fija)",
+  "classes": [
+    "box",
+    "envelope",
+    "bag"
+  ],
+  "image_size": 128,
+  "n_total": 900,
+  "n_train": 630,
+  "n_validation": 135,
+  "n_test": 135,
+  "epochs": 8,
+  "seed": 42,
+  "test_accuracy": 1.0,
+  "confusion_matrix": [
+    [
+      43,
+      0,
+      0
+    ],
+    [
+      0,
+      48,
+      0
+    ],
+    [
+      0,
+      0,
+      44
+    ]
+  ]
+}
