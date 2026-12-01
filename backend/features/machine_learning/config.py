@@ -16,20 +16,28 @@ DATA_DIR = BACKEND_DIR / "data"
 
 CITY_GRAPH_PATH = DATA_DIR / "city_graph.json"
 
+# Los cuatro CSV viven juntos en backend/data/datasets/ (estructura oficial del equipo).
 DATASETS_DIR = DATA_DIR / "datasets"
-RAW_DIR = DATASETS_DIR / "raw"
-PROCESSED_DIR = DATASETS_DIR / "processed"
+RAW_DIR = DATASETS_DIR
+PROCESSED_DIR = DATASETS_DIR
 
-RAW_DELIVERIES_PATH = RAW_DIR / "deliveries_raw.csv"
-RAW_JOURNEYS_PATH = RAW_DIR / "journeys_raw.csv"
-PROCESSED_DELIVERIES_PATH = PROCESSED_DIR / "deliveries_processed.csv"
-PROCESSED_JOURNEYS_PATH = PROCESSED_DIR / "journeys_processed.csv"
+RAW_DELIVERIES_PATH = DATASETS_DIR / "deliveries_raw.csv"
+RAW_JOURNEYS_PATH = DATASETS_DIR / "journeys_raw.csv"
+PROCESSED_DELIVERIES_PATH = DATASETS_DIR / "deliveries_processed.csv"
+PROCESSED_JOURNEYS_PATH = DATASETS_DIR / "journeys_processed.csv"
 
+# Modelos entrenados: <nombre>_pipeline.joblib (knn, decision_tree, random_forest, pca, kmeans).
 MODELS_DIR = DATA_DIR / "ml_models"
-# Resultados de las ejecuciones (métricas, perfiles y salidas de PySpark en JSON/CSV).
-REPORTS_DIR = DATA_DIR / "ml_results"
-# Gráficas generadas localmente: la carpeta está en .gitignore para no versionar imágenes.
-FIGURES_DIR = REPORTS_DIR / "figures"
+MODEL_FILE_SUFFIX = "_pipeline.joblib"
+
+# Resultados de las ejecuciones (JSON/CSV) y gráficas, dentro de la documentación del módulo.
+REPORTS_DIR = REPO_ROOT / "docs" / "machine_learning" / "results"
+FIGURES_DIR = REPO_ROOT / "docs" / "machine_learning" / "figures"
+
+
+def model_path(name: str, models_dir: Path = MODELS_DIR) -> Path:
+    """Ruta del archivo .joblib de un modelo (por ejemplo, knn -> knn_pipeline.joblib)."""
+    return Path(models_dir) / f"{name}{MODEL_FILE_SUFFIX}"
 
 # --------------------------------------------------------------------------
 # Reproducibilidad
@@ -83,5 +91,8 @@ CLUSTER_FEATURES = [
     "total_packages",
 ]
 
+MAX_K_EVALUATED = 10             # K-Means se evalúa con K = 2..10
+
 TEST_SIZE = 0.20
 CV_FOLDS = 5
+TOLERANCES_MIN = (1, 2, 5)       # márgenes de tolerancia absoluta (minutos)

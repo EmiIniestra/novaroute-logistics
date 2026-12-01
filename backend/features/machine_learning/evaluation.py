@@ -46,6 +46,28 @@ def regression_metrics(y_true, y_pred) -> dict[str, float]:
     }
 
 
+def tolerance_metrics(y_true, y_pred, thresholds=config.TOLERANCES_MIN) -> dict[str, float]:
+    """Proporción de predicciones con error absoluto <= t minutos (tolerancia absoluta).
+
+    No es una «accuracy» de clasificación: los modelos son de regresión.
+    """
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+    if y_true.shape != y_pred.shape or y_true.size == 0:
+        raise ValueError("y_true y y_pred deben tener la misma longitud y no estar vacíos")
+    err = np.abs(y_true - y_pred)
+    out = {f"within_{t}_min": float((err <= t).mean()) for t in thresholds}
+    out.update(median_abs_error=float(np.median(err)), max_abs_error=float(err.max()))
+    return out
+
+
+def feature_importances(pipeline) -> pd.Series:
+    """Importancias de un árbol o bosque con nombres de columnas legibles."""
+    names = pipeline.named_steps["preprocess"].get_feature_names_out()
+    names = [n.split("__", 1)[1] for n in names]
+    return pd.Series(pipeline.named_steps["model"].feature_importances_, index=names)
+
+
 def metrics_table(results: dict) -> pd.DataFrame:
     """Convierte el diccionario de resultados de entrenamiento en una tabla."""
     rows = []
@@ -64,7 +86,7 @@ def metrics_table(results: dict) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values("test_rmse").reset_index(drop=True)
 
 
-def _save(fig, path: Path) -> Path:
+def save_figure(fig, path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
@@ -84,7 +106,7 @@ def plot_metric_comparison(table: pd.DataFrame, out: Path) -> Path:
         ax.spines[["top", "right"]].set_visible(False)
     fig.suptitle("Comparacion de modelos en el conjunto de prueba", color=NAVY, fontweight="bold")
     fig.tight_layout()
-    return _save(fig, out)
+    return save_figure(fig, out)
 
 
 def plot_predictions(y_test, predictions: dict[str, np.ndarray], out: Path) -> Path:
@@ -100,7 +122,7 @@ def plot_predictions(y_test, predictions: dict[str, np.ndarray], out: Path) -> P
         ax.spines[["top", "right"]].set_visible(False)
     axes[0].set_ylabel("time_min predicho")
     fig.tight_layout()
-    return _save(fig, out)
+    return save_figure(fig, out)
 
 
 def plot_residuals(y_test, predictions: dict[str, np.ndarray], out: Path) -> Path:
@@ -116,7 +138,7 @@ def plot_residuals(y_test, predictions: dict[str, np.ndarray], out: Path) -> Pat
     ax.set_title("Distribucion de residuos", color=NAVY, fontweight="bold")
     ax.legend()
     ax.spines[["top", "right"]].set_visible(False)
-    return _save(fig, out)
+    return save_figure(fig, out)
 
 
 def plot_feature_importance(importances: pd.Series, title: str, out: Path) -> Path:
@@ -126,7 +148,7 @@ def plot_feature_importance(importances: pd.Series, title: str, out: Path) -> Pa
     ax.set_title(title, color=NAVY, fontweight="bold")
     ax.set_xlabel("Importancia (reduccion de impureza)")
     ax.spines[["top", "right"]].set_visible(False)
-    return _save(fig, out)
+    return save_figure(fig, out)
 
 
 def plot_depth_curve(depths, train_scores, cv_scores, out: Path) -> Path:
@@ -138,7 +160,7 @@ def plot_depth_curve(depths, train_scores, cv_scores, out: Path) -> Path:
     ax.set_title("Decision Tree: sobreajuste segun profundidad", color=NAVY, fontweight="bold")
     ax.legend()
     ax.spines[["top", "right"]].set_visible(False)
-    return _save(fig, out)
+    return save_figure(fig, out)
 
 
 def default_figure_path(name: str) -> Path:

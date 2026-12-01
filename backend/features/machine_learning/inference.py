@@ -44,7 +44,7 @@ from backend.features.machine_learning.schemas import (
 )
 
 SUPERVISED_MODELS = ("knn", "decision_tree", "random_forest")
-UNSUPERVISED_MODELS = ("pca_journeys", "kmeans_journeys")
+UNSUPERVISED_MODELS = ("pca", "kmeans")
 DEFAULT_MODEL = "random_forest"
 
 INTEGER_FIELDS = {"hops", "departure_hour", "day_of_week", "stop_order", "package_count"}
@@ -55,8 +55,9 @@ OPTIONAL_FIELDS = {"package_weight_kg", "weather"}  # el pipeline imputa si vien
 # Carga de modelos
 # --------------------------------------------------------------------------
 def list_available_models(models_dir: Path = config.MODELS_DIR) -> list[str]:
-    """Nombres de los modelos guardados (archivos ``.joblib``)."""
-    return sorted(p.stem for p in Path(models_dir).glob("*.joblib"))
+    """Nombres de los modelos guardados (archivos ``<nombre>_pipeline.joblib``)."""
+    suffix = config.MODEL_FILE_SUFFIX
+    return sorted(p.name[: -len(suffix)] for p in Path(models_dir).glob(f"*{suffix}"))
 
 
 @lru_cache(maxsize=8)
@@ -74,7 +75,7 @@ def load_model(name: str = DEFAULT_MODEL, models_dir: Path = config.MODELS_DIR):
     if name not in SUPERVISED_MODELS + UNSUPERVISED_MODELS:
         raise InvalidInputError(
             f"Modelo desconocido: {name!r}. Opciones: {SUPERVISED_MODELS + UNSUPERVISED_MODELS}")
-    path = Path(models_dir) / f"{name}.joblib"
+    path = config.model_path(name, models_dir)
     if not path.exists():
         raise ModelNotFoundError(
             f"No se encontro {path}. Ejecuta: python -m backend.features.machine_learning.pipeline")
@@ -294,8 +295,8 @@ def assign_journey_cluster(journey: dict, models_dir: Path = config.MODELS_DIR) 
         raise InvalidInputError("Jornada invalida: " + "; ".join(errors))
 
     X = pd.DataFrame([clean], columns=config.CLUSTER_FEATURES)
-    cluster = int(load_model("kmeans_journeys", models_dir).predict(X)[0])
-    pcs = load_model("pca_journeys", models_dir).transform(X)[0][:2]
+    cluster = int(load_model("kmeans", models_dir).predict(X)[0])
+    pcs = load_model("pca", models_dir).transform(X)[0][:2]
     profiles = {p["cluster"]: p["profile_name"]
                 for p in get_clustering_results(models_dir)["kmeans"]["profiles"]}
     return ClusterResult(cluster=cluster, profile_name=profiles.get(cluster, f"Cluster {cluster}"),

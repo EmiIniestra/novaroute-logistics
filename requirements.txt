@@ -11,7 +11,7 @@ pytest==9.2.0
 pandas==3.1.1
 scikit-learn==1.9.1
 joblib==1.6.0
-# PySpark 3.5 requiere Java 8, 11 o 17 instalado (JAVA_HOME o java en PATH)
+# PySpark 3.5 requiere Java 8, 11 o 17 (JAVA_HOME o java en PATH). Probado con Java 8 (1.8.0_431).
 pyspark==3.5.5
 
 # --- Notebooks ---

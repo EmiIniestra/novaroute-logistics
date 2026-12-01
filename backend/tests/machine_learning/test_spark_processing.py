@@ -7,12 +7,12 @@ import pytest
 pyspark = pytest.importorskip("pyspark")
 pytestmark = pytest.mark.skipif(shutil.which("java") is None, reason="Java no disponible")
 
-from backend.features.spark import pyspark_demo  # noqa: E402
+from backend.features.spark import processing  # noqa: E402
 
 
 @pytest.fixture(scope="module")
 def demo(small_data_dir):
-    return pyspark_demo.run_demo(path=small_data_dir["raw"]["deliveries"], save=False)
+    return processing.run_demo(path=small_data_dir["raw"]["deliveries"], save=False)
 
 
 # ---------------------------- caso correcto ----------------------------
@@ -44,4 +44,4 @@ def test_missing_weather_becomes_unknown_category(demo):
 # ----------------------------- caso de error ----------------------------
 def test_missing_file_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
-        pyspark_demo.run_demo(path=tmp_path / "missing.csv", save=False)
+        processing.run_demo(path=tmp_path / "missing.csv", save=False)

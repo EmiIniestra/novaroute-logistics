@@ -221,6 +221,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-
-# Gráficas generadas localmente por el módulo de ML (no se versionan)
-backend/data/ml_results/figures/

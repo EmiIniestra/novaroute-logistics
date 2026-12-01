@@ -7,6 +7,10 @@
     "start_hour",
     "total_packages"
   ],
+  "model_files": {
+    "pca": "pca_pipeline.joblib",
+    "kmeans": "kmeans_pipeline.joblib"
+  },
   "pca": {
     "explained_variance_ratio": [
       0.706167926201192,

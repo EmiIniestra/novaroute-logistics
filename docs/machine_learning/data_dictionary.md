@@ -1,9 +1,9 @@
 # Diccionario de datos — Módulo de Machine Learning
 
-**Proyecto:** NovaRoute Logistics · **Responsable:** Ricardo Díaz Avila · **Versión:** 1.0 (29/11/2026)
+**Proyecto:** NovaRoute Logistics · **Responsable:** Ricardo Díaz Avila · **Versión:** 1.1 (30/11/2026)
 
-**Estado:** propuesta pendiente de aprobación por los tres integrantes. Una vez aprobada, servirá de base
-para el contrato de datos común (`docs/data_contract.md`).
+**Contrato general:** `docs/data_contract.md` es el contrato de datos del equipo y su implementación está en
+`backend/contracts/contracts.py`. Este diccionario detalla las secciones de *Entrega* y *Jornada* de ese contrato.
 
 > **Todos los registros son sintéticos** (`is_synthetic = True`). Se generan con
 > `backend/features/machine_learning/data_generator.py` usando la semilla fija `42`.
@@ -11,26 +11,29 @@ para el contrato de datos común (`docs/data_contract.md`).
 
 ## 1. Relación con los contratos del equipo
 
-| Referencia | Estado | Uso en este módulo |
-|---|---|---|
-| `backend/data/city_graph.json` | Existe (Emilio, PR #1) | Nodos (`id`, `type`, `x`, `y`) y aristas (`from`, `to`, `distance_km`, `time_min`). Se respetan los nombres exactos. |
-| `backend/models/algorithm_result.py` | Existe | Las salidas del módulo (`PredictionResult`, `ClusterResult`) siguen el mismo estilo: dataclass plana con `success` y `message`. |
-| `docs/data_contract.md` | **No existe** | El esquema de *jornada* y *entrega* de este documento se presenta como **propuesta** para que el equipo la apruebe. |
-| `src/contracts.py` | **No existe** | Las validaciones viven provisionalmente en `preprocessing.py` (`VALID_RANGES`) e `inference.py`. |
+| Referencia | Uso en este módulo |
+|---|---|
+| `docs/data_contract.md` | Contrato general: Node, Edge, AlgorithmResult, Delivery, Journey y resultados de ML. |
+| `backend/contracts/contracts.py` | `PredictionResult`, `ClusterResult`, `InvalidInputError` y `ModelNotFoundError`; `schemas.py` solo los reutiliza. |
+| `backend/data/city_graph.json` | Nodos (`id`, `type`, `name`, `x`, `y`) y aristas (`from`, `to`, `distance_km`, `time_min`). Se respetan los nombres exactos. |
+| `backend/models/algorithm_result.py` | Las salidas de ML siguen el mismo estilo: dataclass plana con `success` y `message`. |
 
-**Decisión sobre `time_min`.** En el grafo, `time_min` es el tiempo *nominal* de una arista. En el dataset
-de entregas, el tiempo nominal de la ruta se guarda como `base_time_min` y `time_min` es el tiempo *observado*
-del tramo (variable objetivo de los tres modelos). Así se conserva el nombre acordado en el plan de trabajo
-(“los tres modelos supervisados predecirán `time_min`”) sin confundirlo con el dato del grafo.
+### 1.1 Campos de tiempo (definición formal)
+
+| Campo | Dónde aparece | Definición |
+|---|---|---|
+| `Edge.time_min` | `city_graph.json` | Tiempo **nominal** de una sola conexión del grafo, en minutos. |
+| `base_time_min` | Dataset de entregas | Suma de `Edge.time_min` de las conexiones de la ruta de menor distancia entre `origin_node` y `destination_node`. Es una variable de entrada. |
+| `time_min` | Dataset de entregas | Tiempo **observado** del tramo (sintético): `base_time_min` ajustado por tráfico y clima, más el tiempo de entrega y una variación aleatoria. Es la **variable objetivo** de KNN, Decision Tree y Random Forest. |
 
 ## 2. Archivos
 
 | Archivo | Filas | Descripción |
 |---|---|---|
-| `backend/data/datasets/raw/deliveries_raw.csv` | 1 678 | Entregas con defectos inyectados (faltantes y 6 duplicados). |
-| `backend/data/datasets/raw/journeys_raw.csv` | 300 | Resumen por jornada. |
-| `backend/data/datasets/processed/deliveries_processed.csv` | 1 672 | Entregas limpias (sin duplicados ni valores fuera de rango). Conserva faltantes para imputarlos en el pipeline. |
-| `backend/data/datasets/processed/journeys_processed.csv` | 300 | Jornadas validadas. |
+| `backend/data/datasets/deliveries_raw.csv` | 1 678 | Entregas con defectos inyectados (faltantes y 6 duplicados). |
+| `backend/data/datasets/journeys_raw.csv` | 300 | Resumen por jornada. |
+| `backend/data/datasets/deliveries_processed.csv` | 1 672 | Entregas limpias (sin duplicados ni valores fuera de rango). Conserva faltantes para imputarlos en el pipeline. |
+| `backend/data/datasets/journeys_processed.csv` | 300 | Jornadas validadas. |
 
 ## 3. Entregas (`deliveries_*.csv`) — una fila por tramo origen → cliente
 

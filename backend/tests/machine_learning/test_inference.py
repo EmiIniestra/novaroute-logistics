@@ -10,7 +10,7 @@ from backend.features.machine_learning.schemas import (
 )
 
 pytestmark = pytest.mark.skipif(
-    not (config.MODELS_DIR / "random_forest.joblib").exists(),
+    not config.model_path("random_forest").exists(),
     reason="Modelos no generados: ejecutar backend.features.machine_learning.pipeline")
 
 

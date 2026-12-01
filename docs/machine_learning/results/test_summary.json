@@ -1,14 +1,17 @@
 {
-  "executed_at": "2026-11-29",
+  "executed_at": "2026-11-30",
   "python": "3.13.7",
-  "total": 71,
+  "command": "python -m pytest backend/tests -q",
+  "total": 79,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
-  "time_seconds": 69.4,
+  "machine_learning_passed": 73,
+  "search_passed": 6,
+  "time_seconds": 68.9,
   "per_file": {
-    "backend/tests/machine_learning/test_clustering.py": {
-      "passed": 9
+    "backend/tests/machine_learning/test_contracts_and_graph.py": {
+      "passed": 6
     },
     "backend/tests/machine_learning/test_data_generator.py": {
       "passed": 14
@@ -16,14 +19,17 @@
     "backend/tests/machine_learning/test_inference.py": {
       "passed": 20
     },
+    "backend/tests/machine_learning/test_pca_kmeans.py": {
+      "passed": 9
+    },
     "backend/tests/machine_learning/test_preprocessing.py": {
       "passed": 8
     },
-    "backend/tests/machine_learning/test_pyspark_demo.py": {
+    "backend/tests/machine_learning/test_spark_processing.py": {
       "passed": 4
     },
-    "backend/tests/machine_learning/test_train_models.py": {
-      "passed": 10
+    "backend/tests/machine_learning/test_supervised_models.py": {
+      "passed": 12
     },
     "backend/tests/search/test_bfs.py": {
       "passed": 3

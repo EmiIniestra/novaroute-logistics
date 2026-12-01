@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T22:30:31+00:00",
+  "generated_at": "2026-12-01T02:06:10+00:00",
   "target": "time_min",
   "numeric_features": [
     "distance_km",
@@ -17,12 +17,17 @@
   ],
   "random_seed": 42,
   "sklearn_version": "1.9.1",
-  "dataset": "backend/data/datasets/processed/deliveries_processed.csv",
+  "dataset": "backend/data/datasets/deliveries_processed.csv",
   "dataset_sha256": "8d16b8716dcdf596422269274c32d3bc7ceb796394b85ab132b4a1be0a219ec5",
   "n_train": 1354,
   "n_test": 318,
   "n_train_journeys": 240,
   "split": "train_test_split por jornada (80/20) + GroupKFold(5) en entrenamiento",
+  "model_files": {
+    "knn": "knn_pipeline.joblib",
+    "decision_tree": "decision_tree_pipeline.joblib",
+    "random_forest": "random_forest_pipeline.joblib"
+  },
   "best_model": "random_forest",
   "results": {
     "knn": {
@@ -41,6 +46,13 @@
         "mae": 2.239711502698025,
         "rmse": 2.898886515318735,
         "r2": 0.9042367534663068
+      },
+      "test_tolerance": {
+        "within_1_min": 0.2672955974842767,
+        "within_2_min": 0.5471698113207547,
+        "within_5_min": 0.9245283018867925,
+        "median_abs_error": 1.8794829171963876,
+        "max_abs_error": 12.125698026412124
       }
     },
     "decision_tree": {
@@ -59,6 +71,13 @@
         "mae": 1.7932155291860479,
         "rmse": 2.307964282558613,
         "r2": 0.9392991741443405
+      },
+      "test_tolerance": {
+        "within_1_min": 0.36477987421383645,
+        "within_2_min": 0.60062893081761,
+        "within_5_min": 0.9685534591194969,
+        "median_abs_error": 1.5480000000000018,
+        "max_abs_error": 9.995714285714282
       }
     },
     "random_forest": {
@@ -71,13 +90,20 @@
       "cv_rmse_std": 0.1422251793750499,
       "train": {
         "mae": 0.632754291021683,
-        "rmse": 0.7972094777901757,
+        "rmse": 0.7972094777901758,
         "r2": 0.9931292865585595
       },
       "test": {
-        "mae": 1.466240880916866,
+        "mae": 1.4662408809168666,
         "rmse": 1.8644730009816546,
-        "r2": 0.9603860060913246
+        "r2": 0.9603860060913245
+      },
+      "test_tolerance": {
+        "within_1_min": 0.44025157232704404,
+        "within_2_min": 0.7295597484276729,
+        "within_5_min": 0.9968553459119497,
+        "median_abs_error": 1.197277318548907,
+        "max_abs_error": 8.194049005291042
       }
     },
     "baseline_mean": {

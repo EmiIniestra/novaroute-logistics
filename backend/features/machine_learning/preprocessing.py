@@ -1,7 +1,7 @@
 """Validacion, limpieza y preprocesamiento de los datos de NovaRoute.
 
 Decision importante para evitar fuga de informacion (*data leakage*):
-la limpieza que se guarda en ``data/datasets/processed`` solo aplica reglas
+la limpieza que se guarda en ``*_processed.csv`` solo aplica reglas
 deterministas (duplicados, tipos y rangos). La imputacion de faltantes, el
 escalado y la codificacion one-hot se hacen DENTRO del ``Pipeline`` de
 scikit-learn, de modo que sus parametros se aprenden unicamente con el
@@ -173,6 +173,23 @@ def split_features_target(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
     if absent:
         raise ValueError(f"Faltan columnas para el modelo: {absent}")
     return df[config.FEATURES].copy(), df[config.TARGET].astype(float)
+
+
+def journey_matrix(journeys: pd.DataFrame) -> pd.DataFrame:
+    """Variables de jornada para PCA y K-Means (``config.CLUSTER_FEATURES``).
+
+    Raises:
+        ValueError: faltan columnas, hay faltantes o hay menos jornadas que K evaluados.
+    """
+    absent = [c for c in config.CLUSTER_FEATURES if c not in journeys.columns]
+    if absent:
+        raise ValueError(f"Faltan columnas para clustering: {absent}")
+    X = journeys[config.CLUSTER_FEATURES].astype(float)
+    if X.isna().any().any():
+        raise ValueError("Las variables de clustering no deben contener faltantes")
+    if len(X) < config.MAX_K_EVALUATED + 1:
+        raise ValueError("Se requieren mas jornadas que el maximo de clusters evaluado")
+    return X
 
 
 def train_test_split_by_journey(

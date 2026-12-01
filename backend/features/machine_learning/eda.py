@@ -1,4 +1,4 @@
-"""Analisis exploratorio reutilizable (lo invoca notebooks/01_eda_novaroute.ipynb).
+"""Analisis exploratorio reutilizable (lo invoca notebooks/01_exploratory_analysis.ipynb).
 
 Uso::
 

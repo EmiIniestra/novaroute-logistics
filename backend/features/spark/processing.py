@@ -13,7 +13,7 @@ Notas de entorno (Windows):
 
 Uso::
 
-    python -m backend.features.spark.pyspark_demo
+    python -m backend.features.spark.processing
 """
 
 from __future__ import annotations
@@ -58,7 +58,7 @@ DELIVERY_SCHEMA = StructType([
 ])
 
 
-def create_session(app_name: str = "NovaRoutePySparkDemo") -> SparkSession:
+def create_session(app_name: str = "NovaRoutePySparkProcessing") -> SparkSession:
     return (SparkSession.builder.master("local[2]").appName(app_name)
             .config("spark.sql.shuffle.partitions", "4")
             .config("spark.ui.enabled", "false")
