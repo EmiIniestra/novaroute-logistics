@@ -1,0 +1,5 @@
+model,label,test_mae,test_rmse,test_r2,train_rmse,train_r2,cv_rmse_mean,cv_rmse_std
+random_forest,Random Forest Regressor,1.4662,1.8645,0.9604,0.7972,0.9931,1.9007,0.1422
+decision_tree,Decision Tree Regressor,1.7932,2.308,0.9393,1.5093,0.9754,2.2787,0.1743
+knn,KNN Regressor,2.2397,2.8989,0.9042,0.0094,1.0,3.0905,0.274
+baseline_mean,Linea base (media),7.4818,9.3795,-0.0025,9.6177,0.0,,

@@ -1,0 +1,142 @@
+{
+  "n_journeys": 300,
+  "features": [
+    "total_distance_km",
+    "total_time_min",
+    "n_stops",
+    "start_hour",
+    "total_packages"
+  ],
+  "model_files": {
+    "pca": "pca_pipeline.joblib",
+    "kmeans": "kmeans_pipeline.joblib"
+  },
+  "pca": {
+    "explained_variance_ratio": [
+      0.706167926201192,
+      0.20103037844959526,
+      0.06304182286673936,
+      0.021982898116901815,
+      0.0077769743655716015
+    ],
+    "cumulative_variance": [
+      0.706167926201192,
+      0.9071983046507872,
+      0.9702401275175265,
+      0.9922230256344283,
+      0.9999999999999999
+    ],
+    "components_for_80pct": 2,
+    "loadings": {
+      "PC1": {
+        "total_distance_km": 0.5151,
+        "total_time_min": 0.5034,
+        "n_stops": 0.5132,
+        "start_hour": 0.0143,
+        "total_packages": 0.4666
+      },
+      "PC2": {
+        "total_distance_km": 0.0216,
+        "total_time_min": -0.0742,
+        "n_stops": 0.0232,
+        "start_hour": 0.9967,
+        "total_packages": 0.0001
+      },
+      "PC3": {
+        "total_distance_km": -0.3503,
+        "total_time_min": -0.4073,
+        "n_stops": -0.0147,
+        "start_hour": -0.0224,
+        "total_packages": 0.843
+      },
+      "PC4": {
+        "total_distance_km": 0.0533,
+        "total_time_min": -0.5931,
+        "n_stops": 0.76,
+        "start_hour": -0.063,
+        "total_packages": -0.2528
+      },
+      "PC5": {
+        "total_distance_km": 0.7802,
+        "total_time_min": -0.4727,
+        "n_stops": -0.398,
+        "start_hour": -0.0429,
+        "total_packages": 0.0877
+      }
+    }
+  },
+  "kmeans": {
+    "k_evaluation": [
+      {
+        "k": 2,
+        "inertia": 707.8871,
+        "silhouette": 0.4243
+      },
+      {
+        "k": 3,
+        "inertia": 565.2041,
+        "silhouette": 0.2928
+      },
+      {
+        "k": 4,
+        "inertia": 460.4805,
+        "silhouette": 0.2829
+      },
+      {
+        "k": 5,
+        "inertia": 381.4168,
+        "silhouette": 0.2903
+      },
+      {
+        "k": 6,
+        "inertia": 332.8068,
+        "silhouette": 0.2817
+      },
+      {
+        "k": 7,
+        "inertia": 301.935,
+        "silhouette": 0.2717
+      },
+      {
+        "k": 8,
+        "inertia": 275.0449,
+        "silhouette": 0.2609
+      },
+      {
+        "k": 9,
+        "inertia": 258.8903,
+        "silhouette": 0.2672
+      },
+      {
+        "k": 10,
+        "inertia": 244.4152,
+        "silhouette": 0.245
+      }
+    ],
+    "chosen_k": 2,
+    "selection_rule": "maximo coeficiente de silueta con K entre 2 y 6",
+    "silhouette": 0.42431573963474717,
+    "profiles": [
+      {
+        "cluster": 0,
+        "total_distance_km": 87.62,
+        "total_time_min": 221.09,
+        "n_stops": 6.99,
+        "start_hour": 9.04,
+        "total_packages": 13.01,
+        "n_journeys": 154,
+        "profile_name": "Jornadas largas"
+      },
+      {
+        "cluster": 1,
+        "total_distance_km": 54.41,
+        "total_time_min": 140.8,
+        "n_stops": 4.08,
+        "start_hour": 9.0,
+        "total_packages": 7.09,
+        "n_journeys": 146,
+        "profile_name": "Jornadas cortas"
+      }
+    ]
+  }
+}
