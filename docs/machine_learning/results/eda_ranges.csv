@@ -1,0 +1,10 @@
+variable,min_observado,max_observado,media,desv_est,rango_valido,fuera_de_rango
+day_of_week,0.0,5.0,2.51,1.72,"[0, 5]",0
+stop_order,1.0,8.0,3.55,1.97,"[1, 8]",0
+distance_km,4.5,16.2,10.95,3.21,"[0.1, 60.0]",0
+base_time_min,7.0,29.0,17.95,6.09,"[1.0, 120.0]",0
+hops,1.0,4.0,2.84,0.84,"[1, 14]",0
+departure_hour,8.0,14.0,9.76,1.14,"[6, 23]",0
+package_count,1.0,5.0,1.82,0.92,"[1, 5]",0
+package_weight_kg,0.02,20.0,4.33,3.13,"[0.0, 60.0]",0
+time_min,8.8,60.74,28.54,9.58,"[1.0, 300.0]",0
