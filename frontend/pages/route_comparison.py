@@ -13,9 +13,11 @@ def render(controller):
     metric = st.selectbox("Métrica de costo", controller.list_cost_metrics(), key="cmp_metric")
 
     if st.button("Comparar"):
-        results = [
-            controller.search_route(a, start, goal, metric)
-            for a in controller.list_algorithms()
-        ]
-        st.warning("Resultados simulados (PLACEHOLDER).")
-        show_result_table(results)
+        results = []
+        for algorithm in controller.list_algorithms():
+            try:
+                results.append(controller.search_route(algorithm, start, goal, metric))
+            except ValueError as error:
+                st.warning(f"{algorithm}: {error}")
+        if results:
+            show_result_table(results)
